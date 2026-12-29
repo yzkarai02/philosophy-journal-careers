@@ -2,6 +2,7 @@ const tooltip = document.querySelector('#tooltip');
 let DATA = null;
 let baselineMode = 'known';
 let baselineView = 'ranks';
+let cohortView = 'current';
 let journalOutcome = 'rank_current';
 let journalSort = 'all';
 let yearOutcome = 'rank_current';
@@ -41,6 +42,7 @@ const rankClasses = {
   '特任・客員': 'rank-special',
   '研究所・研究員': 'rank-institute',
   '海外大学教員': 'rank-overseas',
+  '名誉教授': 'rank-emeritus',
   'その他': 'rank-other',
   '不明': 'unknown'
 };
@@ -351,6 +353,27 @@ function explorerItems() {
         metric: outcome === 'rank_current' ? x.professor_associate : x[outcome],
         ranks: x.current_ranks
       }));
+  } else if (dimension === 'cohorts') {
+    items = DATA.cohorts.map((c) => ({
+      label: c.label,
+      sublabel: `${c.n}名・対象論文${c.papers}本`,
+      metric: outcome === 'rank_current' ? c.professor_associate : c[outcome],
+      ranks: c.current_ranks
+    }));
+  } else if (dimension === 'expansion_journals') {
+    items = DATA.expansion_journals.map((j) => ({
+      label: j.label,
+      sublabel: `${j.cohort === 'young' ? '若手専用' : '大学拠点'}・${j.n}名・対象論文${j.papers}本`,
+      metric: outcome === 'rank_current' ? j.professor_associate : j[outcome],
+      ranks: j.current_ranks
+    }));
+  } else if (dimension === 'expansion_years') {
+    items = DATA.expansion_years.map((y) => ({
+      label: `${y.label}年掲載（別コホート）`,
+      sublabel: `${y.n}名・対象論文${y.papers}本`,
+      metric: outcome === 'rank_current' ? y.professor_associate : y[outcome],
+      ranks: y.current_ranks
+    }));
   }
 
   const query = explorerState.query.trim().toLowerCase();
@@ -486,7 +509,7 @@ function syncExplorerControls() {
   const search = document.querySelector('#explorer-search');
   if (!dimension) return;
 
-  const transitionUnavailable = ['journals', 'years', 'journal_year'].includes(explorerState.dimension);
+  const transitionUnavailable = ['journals', 'years', 'journal_year', 'expansion_journals', 'expansion_years'].includes(explorerState.dimension);
   if (transitionUnavailable && explorerState.outcome === 'transition') {
     explorerState.outcome = 'current';
   }
@@ -531,6 +554,43 @@ function initExplorer() {
     renderExplorer();
   });
   renderExplorer();
+}
+
+function renderCohorts() {
+  const ranksOf = (item) => cohortView === 'baseline' ? item.baseline_ranks : item.current_ranks;
+  document.querySelector('#cohort-chart').innerHTML =
+    rankLegend(DATA.cohorts.flatMap(ranksOf)) + DATA.cohorts.map((c) => {
+      const ranks = ranksOf(c);
+      const prof = rankCount(ranks, ['教授']);
+      const assoc = rankCount(ranks, ['准教授']);
+      const lecturer = rankCount(ranks, ['専任講師等']);
+      const unknown = rankCount(ranks, ['不明']);
+      return rankStackRow(
+        c.label,
+        `${c.n}名・対象論文${c.papers}本`,
+        ranks,
+        c.n,
+        `教授${prof}・准教授${assoc}`,
+        `専任講師等 ${lecturer}名<br>不明 ${unknown}名`
+      );
+    }).join('');
+
+  document.querySelector('#expansion-journal-chart').innerHTML =
+    rankLegend(DATA.current_ranks) + DATA.expansion_journals.map((j) => {
+      const prof = rankCount(j.current_ranks, ['教授']);
+      const assoc = rankCount(j.current_ranks, ['准教授']);
+      const lecturer = rankCount(j.current_ranks, ['専任講師等']);
+      const unknown = rankCount(j.current_ranks, ['不明']);
+      return rankStackRow(
+        j.label,
+        `${j.cohort === 'young' ? '若手専用' : '大学拠点'}・${j.n}名・対象論文${j.papers}本`,
+        j.current_ranks,
+        j.n,
+        `教授${prof}・准教授${assoc}`,
+        `専任講師等 ${lecturer}名<br>不明 ${unknown}名`
+      );
+    }).join('');
+  bindTooltips();
 }
 
 function renderWaffle() {
@@ -720,10 +780,26 @@ document.querySelectorAll('[data-baseline-view]').forEach((button) => {
   });
 });
 
+document.querySelectorAll('[data-cohort-view]').forEach((button) => {
+  button.addEventListener('click', () => {
+    cohortView = button.dataset.cohortView;
+    document.querySelectorAll('[data-cohort-view]').forEach((b) => b.classList.toggle('is-active', b === button));
+    renderCohorts();
+  });
+});
+
 document.querySelectorAll('[data-journal-outcome]').forEach((button) => {
   button.addEventListener('click', () => {
     journalOutcome = button.dataset.journalOutcome;
-    document.querySelectorAll('[data-journal-outcome]').forEach((b) => b.classList.toggle('is-active', b === button));
+    document.querySelectorAll('[data-cohort-view]').forEach((button) => {
+  button.addEventListener('click', () => {
+    cohortView = button.dataset.cohortView;
+    document.querySelectorAll('[data-cohort-view]').forEach((b) => b.classList.toggle('is-active', b === button));
+    renderCohorts();
+  });
+});
+
+document.querySelectorAll('[data-journal-outcome]').forEach((b) => b.classList.toggle('is-active', b === button));
     renderJournals();
     bindTooltips();
   });
@@ -781,6 +857,7 @@ fetch('data/aggregate.json')
     renderPaperCounts();
     renderSensitivity();
     initExplorer();
+    renderCohorts();
     renderWaffle();
     renderFlow();
     bindTooltips();

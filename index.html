@@ -21,6 +21,7 @@
           <span>対象論文 <strong>358本</strong></span>
           <span>著者 <strong>282名</strong></span>
           <span>基準日 <strong>2026-12-30</strong></span>
+          <span>別コホート <strong>11誌・191本・158名</strong></span>
         </div>
       </div>
       <aside class="hero-card" aria-label="主要結果">
@@ -44,6 +45,7 @@
     <div class="wrap toc-inner">
       <a href="#headline">全体</a>
       <a href="#explorer">触って比べる</a>
+      <a href="#cohorts">別コホート</a>
       <a href="#baseline">掲載時点別</a>
       <a href="#journals">誌別</a>
       <a href="#years">年別</a>
@@ -106,6 +108,9 @@
               <option value="baseline">掲載時点別（その後到達）</option>
               <option value="paper_counts">掲載本数別</option>
               <option value="journal_year">誌 × 年</option>
+              <option value="cohorts">コホート比較</option>
+              <option value="expansion_journals">若手・大学拠点誌別</option>
+              <option value="expansion_years">若手・大学拠点 年別</option>
             </select>
           </label>
           <label>
@@ -173,6 +178,29 @@
           <p class="caption">左の掲載時点の立場から、現在の教授・准教授・専任講師・助教などへの流れです。帯に触れると人数が表示されます。</p>
         </article>
       </div>
+    </section>
+
+    <section id="cohorts" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">別コホート</p>
+          <h2>若手専用誌と大学拠点誌</h2>
+        </div>
+        <p>全国学会誌8誌とは合算せず、若手専用誌2誌と大学拠点誌9誌を別々に示します。対象は2016–2020年の公募・査読論文191本、著者158名です。</p>
+      </div>
+      <div class="controls" role="group" aria-label="コホート比較の切り替え">
+        <button type="button" class="segmented is-active" data-cohort-view="current">現在の職階</button>
+        <button type="button" class="segmented" data-cohort-view="baseline">掲載時点の職階</button>
+      </div>
+      <div id="cohort-chart" class="chart-card"></div>
+      <div class="note-grid">
+        <p><strong>若手専用誌39名</strong>は全員が掲載時点で大学院生・DCでした。現在は准教授2名、専任講師等1名、助教3名、PD3名、大学院生・DC5名、不明12名などです。</p>
+        <p><strong>大学拠点誌120名</strong>は現在、教授15名、准教授18名、専任講師等2名、助教9名、非常勤・兼任講師16名、名誉教授7名、不明27名などです。</p>
+        <p>若手と大学拠点の両方に現れる著者が1名、既存8誌著者との重複が14名います。コホート同士や既存8誌とは単純合計できません。</p>
+      </div>
+      <h3 class="subsection-title">若手専用・大学拠点誌ごとの現在の職階</h3>
+      <div id="expansion-journal-chart" class="chart-card"></div>
+      <p class="caption">誌別の著者数は、各著者の追加コホート内での基準論文の誌で数えています。『新進研究者 Research Notes』には推定約5本の未特定論文があり、関西大学『関西大学 哲学』第38号の全目次も特定できていないため、191本・158名はいずれも下限です。</p>
     </section>
 
     <section id="baseline" class="section">
@@ -271,6 +299,10 @@
         <article>
           <h3>対象</h3>
           <p>『哲學』『倫理学年報』『科学哲学』『科学基礎論研究』『中世思想研究』『フランス哲学・思想研究』<em>Contemporary and Applied Philosophy</em>『美学』の2016–2020年刊行分から、公募・査読研究論文358本を抽出しました。シンポジウム、招待原稿、書評、大会報告、翻訳などは除いています。</p>
+        </article>
+        <article>
+          <h3>別コホート</h3>
+          <p>若手専用誌は『哲学の門：大学院生研究論集』『新進研究者 Research Notes』、大学拠点誌は京都大学『哲学論叢』、大阪大学『臨床哲学』、北海道大学『応用倫理』、広島大学拠点『ぷらくしす』、早稲田大学『フィロソフィア』、上智大学『哲学論集』、関西大学『関西大学 哲学』、同志社大学『同志社哲學年報』、学習院大学『哲学会誌』です。投稿資格と母集団が全国学会誌と違うため、合算せず別々に示しています。</p>
         </article>
         <article>
           <h3>追跡</h3>

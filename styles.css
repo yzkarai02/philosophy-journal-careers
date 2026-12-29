@@ -234,6 +234,7 @@ h1 span { display: block; color: var(--navy); }
 .segment.rank-institute { background: #7d8b6f; }
 .segment.rank-overseas { background: #4f7f9f; }
 .segment.rank-other { background: #b7a99a; color: #463d34; }
+.segment.rank-emeritus { background: #6f6257; }
 .swatch.rank-professor { background: #173f5f; }
 .swatch.rank-associate { background: #147d73; }
 .swatch.rank-lecturer { background: #62a99f; }
@@ -245,6 +246,7 @@ h1 span { display: block; color: var(--navy); }
 .swatch.rank-institute { background: #7d8b6f; }
 .swatch.rank-overseas { background: #4f7f9f; }
 .swatch.rank-other { background: #b7a99a; }
+.swatch.rank-emeritus { background: #6f6257; }
 .row-value { text-align: right; line-height: 1.45; }
 .row-value strong { display: block; font-size: 1.18rem; color: var(--teal-dark); }
 .row-value span { color: var(--muted); font-size: .86rem; }
@@ -503,6 +505,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--m
 .waffle-dot.rank-institute { background: #7d8b6f; }
 .waffle-dot.rank-overseas { background: #4f7f9f; }
 .waffle-dot.rank-other { background: #b7a99a; }
+.waffle-dot.rank-emeritus { background: #6f6257; }
 .waffle-dot:hover { transform: scale(1.45); }
 .waffle-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; color: var(--muted); font-weight: 700; font-size: .9rem; }
 .waffle-legend button {
@@ -545,3 +548,5 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--m
   .compact-controls { justify-content: flex-start; }
   .waffle { grid-template-columns: repeat(18, 1fr); gap: 3px; }
 }
+
+.subsection-title { margin: 42px 0 18px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
