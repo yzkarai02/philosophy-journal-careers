@@ -27,9 +27,9 @@ years,2020,current,52,9,12,31,17.3,42.9,76.9
 years,2020,ever,52,10,10,32,19.2,50.0,80.8
 baseline_groups,既に専任講師以上,current,42,38,3,1,90.5,92.7,92.9
 baseline_groups,既に専任講師以上,ever,42,42,0,0,100.0,100.0,100.0
-baseline_groups,大学院生・DC,current,93,27,35,31,29.0,43.5,62.4
-baseline_groups,大学院生・DC,ever,93,29,31,33,31.2,48.3,66.7
-baseline_groups,大学院生・DC,transition,93,29,31,33,31.2,48.3,66.7
+baseline_groups,大学院生・DC,current,93,26,35,32,28.0,42.6,62.4
+baseline_groups,大学院生・DC,ever,93,28,31,34,30.1,47.5,66.7
+baseline_groups,大学院生・DC,transition,93,28,31,34,30.1,47.5,66.7
 baseline_groups,特別研究員PD,current,14,11,3,0,78.6,78.6,78.6
 baseline_groups,特別研究員PD,ever,14,12,2,0,85.7,85.7,85.7
 baseline_groups,特別研究員PD,transition,14,12,2,0,85.7,85.7,85.7
@@ -39,9 +39,9 @@ baseline_groups,助教・特任助教,transition,12,10,2,0,83.3,83.3,83.3
 baseline_groups,非常勤・兼任講師,current,20,11,3,6,55.0,78.6,85.0
 baseline_groups,非常勤・兼任講師,ever,20,12,3,5,60.0,80.0,85.0
 baseline_groups,非常勤・兼任講師,transition,20,11,4,5,55.0,73.3,80.0
-baseline_groups,その他,current,20,9,8,3,45.0,52.9,60.0
-baseline_groups,その他,ever,20,10,7,3,50.0,58.8,65.0
-baseline_groups,その他,transition,20,9,8,3,45.0,52.9,60.0
+baseline_groups,その他,current,20,10,8,2,50.0,55.6,60.0
+baseline_groups,その他,ever,20,11,7,2,55.0,61.1,65.0
+baseline_groups,その他,transition,20,10,8,2,50.0,55.6,60.0
 baseline_groups,掲載時点不明,current,81,11,7,63,13.6,61.1,91.4
 baseline_groups,掲載時点不明,ever,81,14,0,67,17.3,100.0,100.0
 paper_counts,1本,current,223,87,49,87,39.0,64.0,78.0
