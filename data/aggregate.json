@@ -731,6 +731,928 @@
       "total": 99
     }
   ],
+  "journal_year": [
+    {
+      "journal": "『哲學』",
+      "year": 2016,
+      "n": 8,
+      "current": {
+        "n": 8,
+        "yes": 1,
+        "no": 1,
+        "unknown": 6,
+        "all_pct": 12.5,
+        "known_pct": 50.0,
+        "upper_pct": 87.5
+      },
+      "ever": {
+        "n": 8,
+        "yes": 2,
+        "no": 1,
+        "unknown": 5,
+        "all_pct": 25.0,
+        "known_pct": 66.7,
+        "upper_pct": 87.5
+      }
+    },
+    {
+      "journal": "『哲學』",
+      "year": 2017,
+      "n": 8,
+      "current": {
+        "n": 8,
+        "yes": 5,
+        "no": 2,
+        "unknown": 1,
+        "all_pct": 62.5,
+        "known_pct": 71.4,
+        "upper_pct": 75.0
+      },
+      "ever": {
+        "n": 8,
+        "yes": 7,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 87.5,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『哲學』",
+      "year": 2018,
+      "n": 5,
+      "current": {
+        "n": 5,
+        "yes": 2,
+        "no": 0,
+        "unknown": 3,
+        "all_pct": 40.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 5,
+        "yes": 2,
+        "no": 0,
+        "unknown": 3,
+        "all_pct": 40.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『哲學』",
+      "year": 2019,
+      "n": 7,
+      "current": {
+        "n": 7,
+        "yes": 2,
+        "no": 2,
+        "unknown": 3,
+        "all_pct": 28.6,
+        "known_pct": 50.0,
+        "upper_pct": 71.4
+      },
+      "ever": {
+        "n": 7,
+        "yes": 2,
+        "no": 1,
+        "unknown": 4,
+        "all_pct": 28.6,
+        "known_pct": 66.7,
+        "upper_pct": 85.7
+      }
+    },
+    {
+      "journal": "『哲學』",
+      "year": 2020,
+      "n": 6,
+      "current": {
+        "n": 6,
+        "yes": 2,
+        "no": 1,
+        "unknown": 3,
+        "all_pct": 33.3,
+        "known_pct": 66.7,
+        "upper_pct": 83.3
+      },
+      "ever": {
+        "n": 6,
+        "yes": 2,
+        "no": 1,
+        "unknown": 3,
+        "all_pct": 33.3,
+        "known_pct": 66.7,
+        "upper_pct": 83.3
+      }
+    },
+    {
+      "journal": "『倫理学年報』",
+      "year": 2016,
+      "n": 10,
+      "current": {
+        "n": 10,
+        "yes": 7,
+        "no": 0,
+        "unknown": 3,
+        "all_pct": 70.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 10,
+        "yes": 7,
+        "no": 0,
+        "unknown": 3,
+        "all_pct": 70.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『倫理学年報』",
+      "year": 2017,
+      "n": 8,
+      "current": {
+        "n": 8,
+        "yes": 6,
+        "no": 1,
+        "unknown": 1,
+        "all_pct": 75.0,
+        "known_pct": 85.7,
+        "upper_pct": 87.5
+      },
+      "ever": {
+        "n": 8,
+        "yes": 6,
+        "no": 1,
+        "unknown": 1,
+        "all_pct": 75.0,
+        "known_pct": 85.7,
+        "upper_pct": 87.5
+      }
+    },
+    {
+      "journal": "『倫理学年報』",
+      "year": 2018,
+      "n": 9,
+      "current": {
+        "n": 9,
+        "yes": 9,
+        "no": 0,
+        "unknown": 0,
+        "all_pct": 100.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 9,
+        "yes": 9,
+        "no": 0,
+        "unknown": 0,
+        "all_pct": 100.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『倫理学年報』",
+      "year": 2019,
+      "n": 9,
+      "current": {
+        "n": 9,
+        "yes": 5,
+        "no": 0,
+        "unknown": 4,
+        "all_pct": 55.6,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 9,
+        "yes": 5,
+        "no": 0,
+        "unknown": 4,
+        "all_pct": 55.6,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『倫理学年報』",
+      "year": 2020,
+      "n": 7,
+      "current": {
+        "n": 7,
+        "yes": 2,
+        "no": 1,
+        "unknown": 4,
+        "all_pct": 28.6,
+        "known_pct": 66.7,
+        "upper_pct": 85.7
+      },
+      "ever": {
+        "n": 7,
+        "yes": 2,
+        "no": 1,
+        "unknown": 4,
+        "all_pct": 28.6,
+        "known_pct": 66.7,
+        "upper_pct": 85.7
+      }
+    },
+    {
+      "journal": "『科学哲学』",
+      "year": 2016,
+      "n": 5,
+      "current": {
+        "n": 5,
+        "yes": 4,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 80.0,
+        "known_pct": 80.0,
+        "upper_pct": 80.0
+      },
+      "ever": {
+        "n": 5,
+        "yes": 4,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 80.0,
+        "known_pct": 80.0,
+        "upper_pct": 80.0
+      }
+    },
+    {
+      "journal": "『科学哲学』",
+      "year": 2017,
+      "n": 1,
+      "current": {
+        "n": 1,
+        "yes": 0,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 0.0,
+        "known_pct": null,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 1,
+        "yes": 0,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 0.0,
+        "known_pct": null,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『科学哲学』",
+      "year": 2018,
+      "n": 3,
+      "current": {
+        "n": 3,
+        "yes": 1,
+        "no": 1,
+        "unknown": 1,
+        "all_pct": 33.3,
+        "known_pct": 50.0,
+        "upper_pct": 66.7
+      },
+      "ever": {
+        "n": 3,
+        "yes": 1,
+        "no": 1,
+        "unknown": 1,
+        "all_pct": 33.3,
+        "known_pct": 50.0,
+        "upper_pct": 66.7
+      }
+    },
+    {
+      "journal": "『科学哲学』",
+      "year": 2019,
+      "n": 4,
+      "current": {
+        "n": 4,
+        "yes": 3,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 75.0,
+        "known_pct": 75.0,
+        "upper_pct": 75.0
+      },
+      "ever": {
+        "n": 4,
+        "yes": 3,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 75.0,
+        "known_pct": 75.0,
+        "upper_pct": 75.0
+      }
+    },
+    {
+      "journal": "『科学哲学』",
+      "year": 2020,
+      "n": 2,
+      "current": {
+        "n": 2,
+        "yes": 0,
+        "no": 2,
+        "unknown": 0,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 0.0
+      },
+      "ever": {
+        "n": 2,
+        "yes": 1,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 50.0,
+        "known_pct": 50.0,
+        "upper_pct": 50.0
+      }
+    },
+    {
+      "journal": "『科学基礎論研究』",
+      "year": 2016,
+      "n": 1,
+      "current": {
+        "n": 1,
+        "yes": 0,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 0.0,
+        "known_pct": null,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 1,
+        "yes": 0,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 0.0,
+        "known_pct": null,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『科学基礎論研究』",
+      "year": 2017,
+      "n": 3,
+      "current": {
+        "n": 3,
+        "yes": 1,
+        "no": 1,
+        "unknown": 1,
+        "all_pct": 33.3,
+        "known_pct": 50.0,
+        "upper_pct": 66.7
+      },
+      "ever": {
+        "n": 3,
+        "yes": 1,
+        "no": 1,
+        "unknown": 1,
+        "all_pct": 33.3,
+        "known_pct": 50.0,
+        "upper_pct": 66.7
+      }
+    },
+    {
+      "journal": "『科学基礎論研究』",
+      "year": 2018,
+      "n": 6,
+      "current": {
+        "n": 6,
+        "yes": 2,
+        "no": 1,
+        "unknown": 3,
+        "all_pct": 33.3,
+        "known_pct": 66.7,
+        "upper_pct": 83.3
+      },
+      "ever": {
+        "n": 6,
+        "yes": 3,
+        "no": 0,
+        "unknown": 3,
+        "all_pct": 50.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『科学基礎論研究』",
+      "year": 2019,
+      "n": 4,
+      "current": {
+        "n": 4,
+        "yes": 3,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 75.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 4,
+        "yes": 3,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 75.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『科学基礎論研究』",
+      "year": 2020,
+      "n": 1,
+      "current": {
+        "n": 1,
+        "yes": 0,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 0.0
+      },
+      "ever": {
+        "n": 1,
+        "yes": 0,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 0.0
+      }
+    },
+    {
+      "journal": "『中世思想研究』",
+      "year": 2016,
+      "n": 7,
+      "current": {
+        "n": 7,
+        "yes": 4,
+        "no": 2,
+        "unknown": 1,
+        "all_pct": 57.1,
+        "known_pct": 66.7,
+        "upper_pct": 71.4
+      },
+      "ever": {
+        "n": 7,
+        "yes": 4,
+        "no": 2,
+        "unknown": 1,
+        "all_pct": 57.1,
+        "known_pct": 66.7,
+        "upper_pct": 71.4
+      }
+    },
+    {
+      "journal": "『中世思想研究』",
+      "year": 2017,
+      "n": 7,
+      "current": {
+        "n": 7,
+        "yes": 2,
+        "no": 1,
+        "unknown": 4,
+        "all_pct": 28.6,
+        "known_pct": 66.7,
+        "upper_pct": 85.7
+      },
+      "ever": {
+        "n": 7,
+        "yes": 2,
+        "no": 2,
+        "unknown": 3,
+        "all_pct": 28.6,
+        "known_pct": 50.0,
+        "upper_pct": 71.4
+      }
+    },
+    {
+      "journal": "『中世思想研究』",
+      "year": 2018,
+      "n": 3,
+      "current": {
+        "n": 3,
+        "yes": 2,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 66.7,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 3,
+        "yes": 2,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 66.7,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『中世思想研究』",
+      "year": 2019,
+      "n": 3,
+      "current": {
+        "n": 3,
+        "yes": 2,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 66.7,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 3,
+        "yes": 2,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 66.7,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『中世思想研究』",
+      "year": 2020,
+      "n": 3,
+      "current": {
+        "n": 3,
+        "yes": 0,
+        "no": 1,
+        "unknown": 2,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 66.7
+      },
+      "ever": {
+        "n": 3,
+        "yes": 0,
+        "no": 1,
+        "unknown": 2,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 66.7
+      }
+    },
+    {
+      "journal": "『フランス哲学・思想研究』",
+      "year": 2016,
+      "n": 13,
+      "current": {
+        "n": 13,
+        "yes": 5,
+        "no": 3,
+        "unknown": 5,
+        "all_pct": 38.5,
+        "known_pct": 62.5,
+        "upper_pct": 76.9
+      },
+      "ever": {
+        "n": 13,
+        "yes": 5,
+        "no": 3,
+        "unknown": 5,
+        "all_pct": 38.5,
+        "known_pct": 62.5,
+        "upper_pct": 76.9
+      }
+    },
+    {
+      "journal": "『フランス哲学・思想研究』",
+      "year": 2017,
+      "n": 13,
+      "current": {
+        "n": 13,
+        "yes": 5,
+        "no": 5,
+        "unknown": 3,
+        "all_pct": 38.5,
+        "known_pct": 50.0,
+        "upper_pct": 61.5
+      },
+      "ever": {
+        "n": 13,
+        "yes": 6,
+        "no": 1,
+        "unknown": 6,
+        "all_pct": 46.2,
+        "known_pct": 85.7,
+        "upper_pct": 92.3
+      }
+    },
+    {
+      "journal": "『フランス哲学・思想研究』",
+      "year": 2018,
+      "n": 15,
+      "current": {
+        "n": 15,
+        "yes": 8,
+        "no": 6,
+        "unknown": 1,
+        "all_pct": 53.3,
+        "known_pct": 57.1,
+        "upper_pct": 60.0
+      },
+      "ever": {
+        "n": 15,
+        "yes": 8,
+        "no": 5,
+        "unknown": 2,
+        "all_pct": 53.3,
+        "known_pct": 61.5,
+        "upper_pct": 66.7
+      }
+    },
+    {
+      "journal": "『フランス哲学・思想研究』",
+      "year": 2019,
+      "n": 11,
+      "current": {
+        "n": 11,
+        "yes": 3,
+        "no": 6,
+        "unknown": 2,
+        "all_pct": 27.3,
+        "known_pct": 33.3,
+        "upper_pct": 45.5
+      },
+      "ever": {
+        "n": 11,
+        "yes": 3,
+        "no": 6,
+        "unknown": 2,
+        "all_pct": 27.3,
+        "known_pct": 33.3,
+        "upper_pct": 45.5
+      }
+    },
+    {
+      "journal": "『フランス哲学・思想研究』",
+      "year": 2020,
+      "n": 8,
+      "current": {
+        "n": 8,
+        "yes": 2,
+        "no": 2,
+        "unknown": 4,
+        "all_pct": 25.0,
+        "known_pct": 50.0,
+        "upper_pct": 75.0
+      },
+      "ever": {
+        "n": 8,
+        "yes": 2,
+        "no": 2,
+        "unknown": 4,
+        "all_pct": 25.0,
+        "known_pct": 50.0,
+        "upper_pct": 75.0
+      }
+    },
+    {
+      "journal": "Contemporary and Applied Philosophy",
+      "year": 2016,
+      "n": 1,
+      "current": {
+        "n": 1,
+        "yes": 0,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 0.0
+      },
+      "ever": {
+        "n": 1,
+        "yes": 1,
+        "no": 0,
+        "unknown": 0,
+        "all_pct": 100.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "Contemporary and Applied Philosophy",
+      "year": 2017,
+      "n": 1,
+      "current": {
+        "n": 1,
+        "yes": 0,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 0.0,
+        "known_pct": null,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 1,
+        "yes": 0,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 0.0,
+        "known_pct": null,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "Contemporary and Applied Philosophy",
+      "year": 2018,
+      "n": 1,
+      "current": {
+        "n": 1,
+        "yes": 0,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 0.0
+      },
+      "ever": {
+        "n": 1,
+        "yes": 0,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 0.0,
+        "known_pct": 0.0,
+        "upper_pct": 0.0
+      }
+    },
+    {
+      "journal": "Contemporary and Applied Philosophy",
+      "year": 2019,
+      "n": 3,
+      "current": {
+        "n": 3,
+        "yes": 2,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 66.7,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 3,
+        "yes": 2,
+        "no": 0,
+        "unknown": 1,
+        "all_pct": 66.7,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "Contemporary and Applied Philosophy",
+      "year": 2020,
+      "n": 3,
+      "current": {
+        "n": 3,
+        "yes": 1,
+        "no": 0,
+        "unknown": 2,
+        "all_pct": 33.3,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      },
+      "ever": {
+        "n": 3,
+        "yes": 1,
+        "no": 0,
+        "unknown": 2,
+        "all_pct": 33.3,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『美学』",
+      "year": 2016,
+      "n": 17,
+      "current": {
+        "n": 17,
+        "yes": 10,
+        "no": 2,
+        "unknown": 5,
+        "all_pct": 58.8,
+        "known_pct": 83.3,
+        "upper_pct": 88.2
+      },
+      "ever": {
+        "n": 17,
+        "yes": 11,
+        "no": 0,
+        "unknown": 6,
+        "all_pct": 64.7,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "journal": "『美学』",
+      "year": 2017,
+      "n": 19,
+      "current": {
+        "n": 19,
+        "yes": 6,
+        "no": 5,
+        "unknown": 8,
+        "all_pct": 31.6,
+        "known_pct": 54.5,
+        "upper_pct": 73.7
+      },
+      "ever": {
+        "n": 19,
+        "yes": 8,
+        "no": 5,
+        "unknown": 6,
+        "all_pct": 42.1,
+        "known_pct": 61.5,
+        "upper_pct": 73.7
+      }
+    },
+    {
+      "journal": "『美学』",
+      "year": 2018,
+      "n": 13,
+      "current": {
+        "n": 13,
+        "yes": 6,
+        "no": 1,
+        "unknown": 6,
+        "all_pct": 46.2,
+        "known_pct": 85.7,
+        "upper_pct": 92.3
+      },
+      "ever": {
+        "n": 13,
+        "yes": 8,
+        "no": 1,
+        "unknown": 4,
+        "all_pct": 61.5,
+        "known_pct": 88.9,
+        "upper_pct": 92.3
+      }
+    },
+    {
+      "journal": "『美学』",
+      "year": 2019,
+      "n": 12,
+      "current": {
+        "n": 12,
+        "yes": 2,
+        "no": 5,
+        "unknown": 5,
+        "all_pct": 16.7,
+        "known_pct": 28.6,
+        "upper_pct": 58.3
+      },
+      "ever": {
+        "n": 12,
+        "yes": 3,
+        "no": 1,
+        "unknown": 8,
+        "all_pct": 25.0,
+        "known_pct": 75.0,
+        "upper_pct": 91.7
+      }
+    },
+    {
+      "journal": "『美学』",
+      "year": 2020,
+      "n": 22,
+      "current": {
+        "n": 22,
+        "yes": 2,
+        "no": 4,
+        "unknown": 16,
+        "all_pct": 9.1,
+        "known_pct": 33.3,
+        "upper_pct": 81.8
+      },
+      "ever": {
+        "n": 22,
+        "yes": 2,
+        "no": 3,
+        "unknown": 17,
+        "all_pct": 9.1,
+        "known_pct": 40.0,
+        "upper_pct": 86.4
+      }
+    }
+  ],
   "sensitivity": [
     {
       "label": "主定義（国内・専任講師以上）",
