@@ -1,13 +1,14 @@
 const tooltip = document.querySelector('#tooltip');
 let DATA = null;
 let baselineMode = 'known';
-let journalOutcome = 'current';
+let baselineView = 'ranks';
+let journalOutcome = 'rank_current';
 let journalSort = 'all';
-let yearOutcome = 'current';
-let waffleOutcome = 'current';
+let yearOutcome = 'rank_current';
+let waffleOutcome = 'rank_current';
 const explorerState = {
   dimension: 'journals',
-  outcome: 'current',
+  outcome: 'rank_current',
   denominator: 'all',
   sort: 'rate',
   query: '',
@@ -25,6 +26,55 @@ function legend() {
     <span><i class="swatch no"></i>未満・未到達</span>
     <span><i class="swatch unknown"></i>不明</span>
   </div>`;
+}
+
+const rankClasses = {
+  '教授': 'rank-professor',
+  '准教授': 'rank-associate',
+  '専任講師等': 'rank-lecturer',
+  'その他専任教員': 'rank-lecturer',
+  '助教': 'rank-assistant',
+  '助教・特任助教': 'rank-assistant',
+  '非常勤・兼任講師': 'rank-parttime',
+  '特別研究員PD': 'rank-pd',
+  '大学院生・DC': 'rank-grad',
+  '特任・客員': 'rank-special',
+  '研究所・研究員': 'rank-institute',
+  '海外大学教員': 'rank-overseas',
+  'その他': 'rank-other',
+  '不明': 'unknown'
+};
+
+function rankClass(label) {
+  return rankClasses[label] || 'rank-other';
+}
+
+function rankLegend(ranks) {
+  const labels = [...new Set(ranks.map((r) => r.label))];
+  return `<div class="legend" aria-label="職階の凡例">${labels.map((label) =>
+    `<span><i class="swatch ${rankClass(label)}"></i>${esc(label)}</span>`
+  ).join('')}</div>`;
+}
+
+function rankSegments(ranks, total) {
+  return ranks.filter((r) => r.n > 0).map((r) => {
+    const width = total ? r.n / total * 100 : 0;
+    const text = width >= 7 ? `${r.n}` : '';
+    return `<span class="segment ${rankClass(r.label)}" style="width:${width}%" data-tip="${esc(r.label)}：${r.n}名（${fmt(width)}）">${text}</span>`;
+  }).join('');
+}
+
+function rankStackRow(label, sublabel, ranks, total, valueMain, valueSub, attrs = '') {
+  const aria = ranks.filter((r) => r.n > 0).map((r) => `${r.label}${r.n}名`).join('、');
+  return `<div class="stack-row" ${attrs}>
+    <div class="row-label">${esc(label)}<small>${esc(sublabel)}</small></div>
+    <div class="stack-bar" role="img" aria-label="${esc(label)}：${esc(aria)}">${rankSegments(ranks, total)}</div>
+    <div class="row-value"><strong>${esc(valueMain)}</strong><span>${valueSub}</span></div>
+  </div>`;
+}
+
+function rankCount(ranks, labels) {
+  return ranks.filter((r) => labels.includes(r.label)).reduce((sum, r) => sum + r.n, 0);
 }
 
 function segment(kind, count, total, label) {
@@ -61,17 +111,19 @@ function intervalRow(label, metric) {
 
 function renderHeadline() {
   const h = DATA.headline;
+  const baselineProf = rankCount(h.baseline_ranks, ['教授']);
+  const baselineAssoc = rankCount(h.baseline_ranks, ['准教授']);
+  const currentProf = rankCount(h.current_ranks, ['教授']);
+  const currentAssoc = rankCount(h.current_ranks, ['准教授']);
   document.querySelector('#headline-chart').innerHTML = `
-    ${legend()}
-    ${stackRow('掲載時点', `282名・全員分母 ${fmt(h.baseline.all_pct)}`, h.baseline)}
-    ${stackRow('現在（2026-12-30）', `282名・全員分母 ${fmt(h.current.all_pct)}`, h.current)}
-    ${stackRow('一度でも到達', `282名・全員分母 ${fmt(h.ever.all_pct)}`, h.ever)}
-    ${stackRow('掲載時点で未満 → その後到達', `159名・全員分母 ${fmt(h.transition.all_pct)}`, h.transition)}
+    ${rankLegend([...h.baseline_ranks, ...h.current_ranks])}
+    ${rankStackRow('掲載時点', '282名', h.baseline_ranks, 282, `教授${baselineProf}・准教授${baselineAssoc}`, '大学院生・DC 93名<br>不明 81名')}
+    ${rankStackRow('現在（2026-12-30）', '282名', h.current_ranks, 282, `教授${currentProf}・准教授${currentAssoc}`, '専任講師等 18名<br>不明 104名')}
     <div class="interval-list">
-      <p class="interval-title">不明による幅（左端＝全員分母の下限、赤丸＝判明者分母、右端＝上限）</p>
-      ${intervalRow('掲載時点', h.baseline)}
-      ${intervalRow('現在', h.current)}
-      ${intervalRow('一度でも到達', h.ever)}
+      <p class="interval-title">補助指標：不明による幅（左端＝全員分母の下限、赤丸＝判明者分母、右端＝上限）</p>
+      ${intervalRow('現在：教授・准教授', h.professor_associate)}
+      ${intervalRow('現在：専任講師以上', h.current)}
+      ${intervalRow('一度でも専任講師以上', h.ever)}
       ${intervalRow('掲載時点で未満 → 到達', h.transition)}
     </div>`;
 }
@@ -91,28 +143,66 @@ function rateRow(label, sublabel, metric, mode = 'known', alt = false) {
 }
 
 function renderBaseline() {
+  const box = document.querySelector('#baseline-chart');
+  if (baselineView === 'ranks') {
+    box.innerHTML = rankLegend(DATA.current_ranks) + DATA.baseline_groups.map((g) => {
+      const prof = rankCount(g.current_ranks, ['教授']);
+      const assoc = rankCount(g.current_ranks, ['准教授']);
+      const lecturer = rankCount(g.current_ranks, ['専任講師等']);
+      const unknown = rankCount(g.current_ranks, ['不明']);
+      return rankStackRow(
+        g.label,
+        `${g.n}名`,
+        g.current_ranks,
+        g.n,
+        `教授${prof}・准教授${assoc}`,
+        `専任講師等 ${lecturer}名<br>不明 ${unknown}名`
+      );
+    }).join('');
+    return;
+  }
+  const mode = baselineView === 'transition-all' ? 'all' : 'known';
   const groups = DATA.baseline_groups.filter((g) => g.transition);
-  document.querySelector('#baseline-chart').innerHTML = legend() + groups
-    .map((g) => rateRow(g.label, `${g.n}名`, g.transition, baselineMode, g.label === '大学院生・DC'))
+  box.innerHTML = legend() + groups
+    .map((g) => rateRow(g.label, `${g.n}名`, g.transition, mode, g.label === '大学院生・DC'))
     .join('');
 }
 
 function renderJournals() {
-  const metricOf = (j) => j[journalOutcome];
+  const sortMetric = (j) => journalOutcome === 'rank_current' ? j.professor_associate : j[journalOutcome];
   const journals = [...DATA.journals].sort((a, b) => {
-    if (journalSort === 'known') return metricOf(b).known_pct - metricOf(a).known_pct;
-    if (journalSort === 'unknown') return (metricOf(a).unknown / metricOf(a).n) - (metricOf(b).unknown / metricOf(b).n);
-    return metricOf(b).all_pct - metricOf(a).all_pct;
+    const ma = sortMetric(a);
+    const mb = sortMetric(b);
+    if (journalSort === 'known') return mb.known_pct - ma.known_pct;
+    if (journalSort === 'unknown') return (ma.unknown / ma.n) - (mb.unknown / mb.n);
+    return mb.all_pct - ma.all_pct;
   });
-  document.querySelector('#journal-chart').innerHTML = legend() + journals
+  document.querySelector('#journal-chart').innerHTML =
+    (journalOutcome === 'rank_current' ? rankLegend(DATA.current_ranks) : legend()) + journals
     .map((j) => {
-      const m = metricOf(j);
+      const attrs = `data-journal="${esc(j.label)}" tabindex="0" title="押すと探索パネルで詳細表示"`;
+      if (journalOutcome === 'rank_current') {
+        const prof = rankCount(j.current_ranks, ['教授']);
+        const assoc = rankCount(j.current_ranks, ['准教授']);
+        const lecturer = rankCount(j.current_ranks, ['専任講師等']);
+        const unknown = rankCount(j.current_ranks, ['不明']);
+        return rankStackRow(
+          j.label,
+          `${j.n}名・対象論文${j.papers}本`,
+          j.current_ranks,
+          j.n,
+          `教授${prof}・准教授${assoc}`,
+          `専任講師等 ${lecturer}名<br>不明 ${unknown}名`,
+          attrs
+        );
+      }
+      const m = j[journalOutcome];
       return stackRow(
         j.label,
         `${j.n}名・対象論文${j.papers}本・全員分母 ${fmt(m.all_pct)}`,
         m,
         '判明者分母',
-        `data-journal="${esc(j.label)}" tabindex="0" title="押すと探索パネルで詳細表示"`
+        attrs
       );
     })
     .join('');
@@ -136,15 +226,32 @@ function renderJournals() {
 }
 
 function renderYears() {
-  document.querySelector('#year-chart').innerHTML = legend() + DATA.years
+  document.querySelector('#year-chart').innerHTML =
+    (yearOutcome === 'rank_current' ? rankLegend(DATA.current_ranks) : legend()) + DATA.years
     .map((y) => {
+      const attrs = `data-year="${esc(y.label)}"`;
+      if (yearOutcome === 'rank_current') {
+        const prof = rankCount(y.current_ranks, ['教授']);
+        const assoc = rankCount(y.current_ranks, ['准教授']);
+        const lecturer = rankCount(y.current_ranks, ['専任講師等']);
+        const unknown = rankCount(y.current_ranks, ['不明']);
+        return rankStackRow(
+          `${y.label}年掲載`,
+          `${y.n}名・対象論文${y.papers}本`,
+          y.current_ranks,
+          y.n,
+          `教授${prof}・准教授${assoc}`,
+          `専任講師等 ${lecturer}名<br>不明 ${unknown}名`,
+          attrs
+        );
+      }
       const m = y[yearOutcome];
       return stackRow(
         `${y.label}年掲載`,
         `${y.n}名・対象論文${y.papers}本・全員分母 ${fmt(m.all_pct)}`,
         m,
         '判明者分母',
-        `data-year="${esc(y.label)}"`
+        attrs
       );
     })
     .join('');
@@ -154,11 +261,10 @@ function renderRanks() {
   const max = Math.max(...DATA.current_ranks.map((r) => r.n));
   document.querySelector('#rank-chart').innerHTML = DATA.current_ranks.map((r) => {
     const pct = r.n / DATA.meta.authors * 100;
-    const cls = r.label === '不明' ? 'unknown-fill' : (['教授', '准教授', '専任講師等'].includes(r.label) ? '' : 'alt');
     return `<div class="rate-row">
       <div class="row-label">${esc(r.label)}</div>
       <div class="rate-track" data-tip="${esc(r.label)}：${r.n}名（${fmt(pct)}）">
-        <div class="rate-fill ${cls}" style="width:${r.n / max * 100}%"></div>
+        <div class="rate-fill ${rankClass(r.label) === 'unknown' ? 'unknown-fill' : ''}" style="width:${r.n / max * 100}%"></div>
       </div>
       <div class="row-value"><strong>${r.n}名</strong><span>${fmt(pct)}</span></div>
     </div>`;
@@ -168,10 +274,20 @@ function renderRanks() {
 function renderPaperCounts() {
   const rows = [];
   for (const item of DATA.paper_counts) {
-    rows.push(rateRow(`${item.label}・現在`, `${item.n}名`, item.current, 'known'));
-    rows.push(rateRow(`${item.label}・その後到達`, `掲載時点で未満 ${item.transition.n}名`, item.transition, 'known', true));
+    const prof = rankCount(item.current_ranks, ['教授']);
+    const assoc = rankCount(item.current_ranks, ['准教授']);
+    const lecturer = rankCount(item.current_ranks, ['専任講師等']);
+    rows.push(rankStackRow(
+      `${item.label}・現在の職階`,
+      `${item.n}名`,
+      item.current_ranks,
+      item.n,
+      `教授${prof}・准教授${assoc}`,
+      `専任講師等 ${lecturer}名`
+    ));
+    rows.push(rateRow(`${item.label}・教授・准教授`, `${item.n}名`, item.professor_associate, 'known'));
   }
-  document.querySelector('#paper-count-chart').innerHTML = rows.join('');
+  document.querySelector('#paper-count-chart').innerHTML = rankLegend(DATA.current_ranks) + rows.join('');
 }
 
 function renderSensitivity() {
@@ -186,8 +302,10 @@ function renderSensitivity() {
 }
 
 const outcomeLabels = {
-  current: '現在、専任講師以上',
-  ever: '一度でも到達',
+  rank_current: '現在の職階分布',
+  professor_associate: '現在、教授・准教授',
+  current: '現在、専任講師以上（補助指標）',
+  ever: '一度でも専任講師以上に到達',
   transition: '掲載時点で未満 → その後到達'
 };
 
@@ -198,13 +316,15 @@ function explorerItems() {
     items = DATA.journals.map((j) => ({
       label: j.label,
       sublabel: `${j.n}名・対象論文${j.papers}本`,
-      metric: j[outcome]
+      metric: outcome === 'rank_current' ? j.professor_associate : j[outcome],
+      ranks: j.current_ranks
     }));
   } else if (dimension === 'years') {
     items = DATA.years.map((y) => ({
       label: `${y.label}年掲載`,
       sublabel: `${y.n}名・対象論文${y.papers}本`,
-      metric: y[outcome]
+      metric: outcome === 'rank_current' ? y.professor_associate : y[outcome],
+      ranks: y.current_ranks
     }));
   } else if (dimension === 'baseline') {
     items = DATA.baseline_groups
@@ -212,13 +332,15 @@ function explorerItems() {
       .map((g) => ({
         label: g.label,
         sublabel: `${g.n}名`,
-        metric: g[outcome]
+        metric: outcome === 'rank_current' ? g.professor_associate : g[outcome],
+        ranks: g.current_ranks
       }));
   } else if (dimension === 'paper_counts') {
     items = DATA.paper_counts.map((p) => ({
       label: `対象誌に${p.label}`,
       sublabel: outcome === 'transition' ? `掲載時点で未満 ${p.transition.n}名` : `${p.n}名`,
-      metric: p[outcome]
+      metric: outcome === 'rank_current' ? p.professor_associate : p[outcome],
+      ranks: p.current_ranks
     }));
   } else if (dimension === 'journal_year') {
     items = DATA.journal_year
@@ -226,7 +348,8 @@ function explorerItems() {
       .map((x) => ({
         label: `${x.journal} ${x.year}年`,
         sublabel: `${x.n}名`,
-        metric: x[outcome]
+        metric: outcome === 'rank_current' ? x.professor_associate : x[outcome],
+        ranks: x.current_ranks
       }));
   }
 
@@ -249,6 +372,18 @@ function explorerItems() {
 
 function explorerRow(item) {
   const m = item.metric;
+  if (explorerState.outcome === 'rank_current' && item.ranks) {
+    const prof = rankCount(item.ranks, ['教授']);
+    const assoc = rankCount(item.ranks, ['准教授']);
+    const lecturer = rankCount(item.ranks, ['専任講師等']);
+    const unknown = rankCount(item.ranks, ['不明']);
+    const selected = explorerState.selected === item.label ? ' is-selected' : '';
+    return `<button type="button" class="stack-row explorer-row${selected}" data-explorer-label="${esc(item.label)}" aria-pressed="${selected ? 'true' : 'false'}">
+      <span class="row-label">${esc(item.label)}<small>${esc(item.sublabel)}・不明 ${unknown}名</small></span>
+      <span class="stack-bar" role="img" aria-label="${esc(item.label)}の現在の職階分布">${rankSegments(item.ranks, m.n)}</span>
+      <span class="row-value"><strong>教授${prof}・准教授${assoc}</strong><span>専任講師等 ${lecturer}名<br>不明 ${unknown}名</span></span>
+    </button>`;
+  }
   const knownDenominator = m.yes + m.no;
   const denominator = explorerState.denominator === 'known' ? knownDenominator : m.n;
   const pct = explorerState.denominator === 'known' ? m.known_pct : m.all_pct;
@@ -272,6 +407,20 @@ function renderExplorerDetail(item) {
   }
   const m = item.metric;
   const unknownPct = m.n ? m.unknown / m.n * 100 : 0;
+  if (explorerState.outcome === 'rank_current' && item.ranks) {
+    const rankText = item.ranks.filter((r) => r.n > 0).map((r) => `${r.label}${r.n}名`).join('、');
+    box.innerHTML = `
+      <h3>${esc(item.label)}</h3>
+      <p>現在の職階：${esc(rankText)}。</p>
+      <div class="detail-grid">
+        <div><span>教授</span><strong>${rankCount(item.ranks, ['教授'])}名</strong></div>
+        <div><span>准教授</span><strong>${rankCount(item.ranks, ['准教授'])}名</strong></div>
+        <div><span>専任講師等</span><strong>${rankCount(item.ranks, ['専任講師等'])}名</strong></div>
+        <div><span>不明</span><strong>${rankCount(item.ranks, ['不明'])}名</strong><br>${fmt(unknownPct)}</div>
+      </div>
+      <p>特任・客員は通常の教授・准教授・専任講師へ混ぜていません。不明が多い区分ほど、各職階の人数は下限として読む必要があります。</p>`;
+    return;
+  }
   box.innerHTML = `
     <h3>${esc(item.label)}</h3>
     <p>${esc(outcomeLabels[explorerState.outcome])}：専任講師以上 ${m.yes}名、未満・未到達 ${m.no}名、不明 ${m.unknown}名。</p>
@@ -309,9 +458,9 @@ function renderExplorer() {
     <span><strong>${items.length}</strong> 区分</span>
     <span>合計 <strong>${totalYes}/${denominator}名（${fmt(pct)}）</strong></span>
     <span>不明 <strong>${totalUnknown}名</strong></span>
-    <span>${esc(outcomeLabels[explorerState.outcome])}</span>`;
+    <span>${esc(outcomeLabels[explorerState.outcome])}${explorerState.outcome === 'rank_current' ? '（合計は教授・准教授）' : ''}</span>`;
 
-  document.querySelector('#explorer-chart').innerHTML = legend() + (
+  document.querySelector('#explorer-chart').innerHTML = (explorerState.outcome === 'rank_current' ? rankLegend(DATA.current_ranks) : legend()) + (
     items.length
       ? items.map(explorerRow).join('')
       : '<p class="caption">条件に合う区分がありません。検索語を短くしてください。</p>'
@@ -385,29 +534,41 @@ function initExplorer() {
 }
 
 function renderWaffle() {
-  const m = DATA.headline[waffleOutcome];
-  const dots = [
-    ...Array.from({ length: m.yes }, () => 'yes'),
-    ...Array.from({ length: m.no }, () => 'no'),
-    ...Array.from({ length: m.unknown }, () => 'unknown')
-  ];
-  const labels = {
-    current: '現在、専任講師以上',
-    ever: '一度でも専任講師以上に到達',
-    baseline: '掲載時点で専任講師以上'
+  let categories;
+  let caption;
+  if (waffleOutcome === 'rank_current') {
+    categories = DATA.current_ranks;
+    caption = '現在は教授34名、准教授65名、専任講師等18名、助教14名、非常勤・兼任講師18名、不明104名です。凡例を押すと、その職階だけが強調されます。';
+  } else if (waffleOutcome === 'baseline') {
+    categories = DATA.baseline_ranks;
+    caption = '掲載時点は教授15名、准教授18名、専任講師等6名、大学院生・DC93名、不明81名でした。凡例を押すと、その区分だけが強調されます。';
+  } else {
+    const m = DATA.headline.current;
+    categories = [
+      { label: '専任講師以上', n: m.yes },
+      { label: '未満', n: m.no },
+      { label: '不明', n: m.unknown }
+    ];
+    caption = `補助指標として一括りにすると、現在は専任講師以上 ${m.yes}/${m.n}名（全員分母 ${fmt(m.all_pct)}、判明者分母 ${fmt(m.known_pct)}）です。`;
+  }
+  const dots = categories.flatMap((category) =>
+    Array.from({ length: category.n }, () => category.label)
+  );
+  const dotClass = (label) => {
+    if (label === '専任講師以上') return 'yes';
+    if (label === '未満') return 'no';
+    return rankClass(label);
   };
   document.querySelector('#waffle-chart').innerHTML = `
-    <div class="waffle" role="img" aria-label="${labels[waffleOutcome]} ${m.yes}名、未満・未到達 ${m.no}名、不明 ${m.unknown}名">
-      ${dots.map((kind) => `<span class="waffle-dot ${kind}" data-kind="${kind}" data-tip="${kind === 'yes' ? '専任講師以上' : kind === 'no' ? '未満・未到達' : '不明'}"></span>`).join('')}
+    <div class="waffle" role="img" aria-label="${esc(categories.filter((c) => c.n > 0).map((c) => `${c.label}${c.n}名`).join('、'))}">
+      ${dots.map((label) => `<span class="waffle-dot ${dotClass(label)}" data-kind="${esc(label)}" data-tip="${esc(label)}"></span>`).join('')}
     </div>
     <div class="waffle-legend">
-      <button type="button" data-waffle-kind="yes"><i class="swatch yes"></i> 専任講師以上 ${m.yes}名</button>
-      <button type="button" data-waffle-kind="no"><i class="swatch no"></i> 未満・未到達 ${m.no}名</button>
-      <button type="button" data-waffle-kind="unknown"><i class="swatch unknown"></i> 不明 ${m.unknown}名</button>
+      ${categories.filter((c) => c.n > 0).map((c) =>
+        `<button type="button" data-waffle-kind="${esc(c.label)}"><i class="swatch ${dotClass(c.label)}"></i> ${esc(c.label)} ${c.n}名</button>`
+      ).join('')}
     </div>`;
-  document.querySelector('#waffle-caption').textContent =
-    `${labels[waffleOutcome]}は ${m.yes}/${m.n}名（全員分母 ${fmt(m.all_pct)}、判明者分母 ${fmt(m.known_pct)}）。凡例を押すと、その色だけが強調されます。`;
-
+  document.querySelector('#waffle-caption').textContent = caption;
   document.querySelectorAll('[data-waffle-kind]').forEach((button) => {
     button.addEventListener('click', () => {
       const kind = button.dataset.waffleKind;
@@ -421,11 +582,26 @@ function renderWaffle() {
 
 function renderFlow() {
   const groups = DATA.baseline_groups;
-  const outcomes = [
-    { key: 'yes', label: '現在：専任講師以上', color: '#147d73' },
-    { key: 'no', label: '現在：未満', color: '#d8a7a0' },
-    { key: 'unknown', label: '現在：不明', color: '#c2bbab' }
-  ];
+  const outcomeColors = {
+    '教授': '#173f5f',
+    '准教授': '#147d73',
+    '専任講師等': '#62a99f',
+    '助教': '#9bb8c9',
+    '非常勤・兼任講師': '#d8a7a0',
+    '特別研究員PD': '#c98b5e',
+    '大学院生・DC': '#e3c878',
+    '特任・客員': '#8d7bb8',
+    '研究所・研究員': '#7d8b6f',
+    '海外大学教員': '#4f7f9f',
+    'その他': '#b7a99a',
+    '不明': '#c2bbab'
+  };
+  const outcomes = DATA.rank_order.map((label) => ({
+    key: label,
+    label: `現在：${label}`,
+    color: outcomeColors[label] || '#b7a99a'
+  }));
+  const outcomeCount = (group, key) => rankCount(group.current_ranks, [key]);
   const width = 640;
   const height = 560;
   const top = 34;
@@ -443,7 +619,7 @@ function renderFlow() {
     const groupHeight = group.n * scale;
     let segmentY = leftY;
     for (const outcome of outcomes) {
-      const count = group.current[outcome.key];
+      const count = outcomeCount(group, outcome.key);
       const segmentHeight = count * scale;
       leftSegments.push({ group, outcome, count, y: segmentY, height: segmentHeight });
       segmentY += segmentHeight;
@@ -453,14 +629,14 @@ function renderFlow() {
 
   const rightTotals = outcomes.map((outcome) => ({
     ...outcome,
-    total: groups.reduce((sum, group) => sum + group.current[outcome.key], 0)
+    total: groups.reduce((sum, group) => sum + outcomeCount(group, outcome.key), 0)
   }));
   let rightY = top;
   const rightSegments = new Map();
   for (const outcome of rightTotals) {
     let segmentY = rightY;
     for (const group of groups) {
-      const count = group.current[outcome.key];
+      const count = outcomeCount(group, outcome.key);
       const segmentHeight = count * scale;
       rightSegments.set(`${group.label}:${outcome.key}`, { y: segmentY, height: segmentHeight });
       segmentY += segmentHeight;
@@ -535,10 +711,10 @@ function moveTooltip(event) {
   tooltip.style.top = `${event.clientY}px`;
 }
 
-document.querySelectorAll('[data-mode]').forEach((button) => {
+document.querySelectorAll('[data-baseline-view]').forEach((button) => {
   button.addEventListener('click', () => {
-    baselineMode = button.dataset.mode;
-    document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('is-active', b === button));
+    baselineView = button.dataset.baselineView;
+    document.querySelectorAll('[data-baseline-view]').forEach((b) => b.classList.toggle('is-active', b === button));
     renderBaseline();
     bindTooltips();
   });
