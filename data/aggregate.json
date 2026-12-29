@@ -1,0 +1,760 @@
+{
+  "meta": {
+    "title": "主要哲学系学会誌に載せた人は、その後どうなったか",
+    "period": "2016–2020",
+    "as_of": "2026-12-30",
+    "papers": 358,
+    "author_appearances": 359,
+    "authors": 282,
+    "journals": [
+      "『哲學』",
+      "『倫理学年報』",
+      "『科学哲学』",
+      "『科学基礎論研究』",
+      "『中世思想研究』",
+      "『フランス哲学・思想研究』",
+      "Contemporary and Applied Philosophy",
+      "『美学』"
+    ]
+  },
+  "headline": {
+    "baseline": {
+      "n": 282,
+      "yes": 42,
+      "no": 159,
+      "unknown": 81,
+      "all_pct": 14.9,
+      "known_pct": 20.9,
+      "upper_pct": 43.6
+    },
+    "current": {
+      "n": 282,
+      "yes": 117,
+      "no": 61,
+      "unknown": 104,
+      "all_pct": 41.5,
+      "known_pct": 65.7,
+      "upper_pct": 78.4
+    },
+    "ever": {
+      "n": 282,
+      "yes": 130,
+      "no": 44,
+      "unknown": 108,
+      "all_pct": 46.1,
+      "known_pct": 74.7,
+      "upper_pct": 84.4
+    },
+    "transition": {
+      "n": 159,
+      "yes": 71,
+      "no": 47,
+      "unknown": 41,
+      "all_pct": 44.7,
+      "known_pct": 60.2,
+      "upper_pct": 70.4
+    }
+  },
+  "baseline_groups": [
+    {
+      "label": "既に専任講師以上",
+      "n": 42,
+      "current": {
+        "n": 42,
+        "yes": 38,
+        "no": 3,
+        "unknown": 1,
+        "all_pct": 90.5,
+        "known_pct": 92.7,
+        "upper_pct": 92.9
+      },
+      "ever": {
+        "n": 42,
+        "yes": 42,
+        "no": 0,
+        "unknown": 0,
+        "all_pct": 100.0,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    },
+    {
+      "label": "大学院生・DC",
+      "n": 93,
+      "current": {
+        "n": 93,
+        "yes": 27,
+        "no": 35,
+        "unknown": 31,
+        "all_pct": 29.0,
+        "known_pct": 43.5,
+        "upper_pct": 62.4
+      },
+      "ever": {
+        "n": 93,
+        "yes": 29,
+        "no": 31,
+        "unknown": 33,
+        "all_pct": 31.2,
+        "known_pct": 48.3,
+        "upper_pct": 66.7
+      },
+      "transition": {
+        "n": 93,
+        "yes": 29,
+        "no": 31,
+        "unknown": 33,
+        "all_pct": 31.2,
+        "known_pct": 48.3,
+        "upper_pct": 66.7
+      }
+    },
+    {
+      "label": "特別研究員PD",
+      "n": 14,
+      "current": {
+        "n": 14,
+        "yes": 11,
+        "no": 3,
+        "unknown": 0,
+        "all_pct": 78.6,
+        "known_pct": 78.6,
+        "upper_pct": 78.6
+      },
+      "ever": {
+        "n": 14,
+        "yes": 12,
+        "no": 2,
+        "unknown": 0,
+        "all_pct": 85.7,
+        "known_pct": 85.7,
+        "upper_pct": 85.7
+      },
+      "transition": {
+        "n": 14,
+        "yes": 12,
+        "no": 2,
+        "unknown": 0,
+        "all_pct": 85.7,
+        "known_pct": 85.7,
+        "upper_pct": 85.7
+      }
+    },
+    {
+      "label": "助教・特任助教",
+      "n": 12,
+      "current": {
+        "n": 12,
+        "yes": 10,
+        "no": 2,
+        "unknown": 0,
+        "all_pct": 83.3,
+        "known_pct": 83.3,
+        "upper_pct": 83.3
+      },
+      "ever": {
+        "n": 12,
+        "yes": 11,
+        "no": 1,
+        "unknown": 0,
+        "all_pct": 91.7,
+        "known_pct": 91.7,
+        "upper_pct": 91.7
+      },
+      "transition": {
+        "n": 12,
+        "yes": 10,
+        "no": 2,
+        "unknown": 0,
+        "all_pct": 83.3,
+        "known_pct": 83.3,
+        "upper_pct": 83.3
+      }
+    },
+    {
+      "label": "非常勤・兼任講師",
+      "n": 20,
+      "current": {
+        "n": 20,
+        "yes": 11,
+        "no": 3,
+        "unknown": 6,
+        "all_pct": 55.0,
+        "known_pct": 78.6,
+        "upper_pct": 85.0
+      },
+      "ever": {
+        "n": 20,
+        "yes": 12,
+        "no": 3,
+        "unknown": 5,
+        "all_pct": 60.0,
+        "known_pct": 80.0,
+        "upper_pct": 85.0
+      },
+      "transition": {
+        "n": 20,
+        "yes": 11,
+        "no": 4,
+        "unknown": 5,
+        "all_pct": 55.0,
+        "known_pct": 73.3,
+        "upper_pct": 80.0
+      }
+    },
+    {
+      "label": "その他",
+      "n": 20,
+      "current": {
+        "n": 20,
+        "yes": 9,
+        "no": 8,
+        "unknown": 3,
+        "all_pct": 45.0,
+        "known_pct": 52.9,
+        "upper_pct": 60.0
+      },
+      "ever": {
+        "n": 20,
+        "yes": 10,
+        "no": 7,
+        "unknown": 3,
+        "all_pct": 50.0,
+        "known_pct": 58.8,
+        "upper_pct": 65.0
+      },
+      "transition": {
+        "n": 20,
+        "yes": 9,
+        "no": 8,
+        "unknown": 3,
+        "all_pct": 45.0,
+        "known_pct": 52.9,
+        "upper_pct": 60.0
+      }
+    },
+    {
+      "label": "掲載時点不明",
+      "n": 81,
+      "current": {
+        "n": 81,
+        "yes": 11,
+        "no": 7,
+        "unknown": 63,
+        "all_pct": 13.6,
+        "known_pct": 61.1,
+        "upper_pct": 91.4
+      },
+      "ever": {
+        "n": 81,
+        "yes": 14,
+        "no": 0,
+        "unknown": 67,
+        "all_pct": 17.3,
+        "known_pct": 100.0,
+        "upper_pct": 100.0
+      }
+    }
+  ],
+  "journals": [
+    {
+      "label": "『哲學』",
+      "n": 34,
+      "papers": 51,
+      "current": {
+        "n": 34,
+        "yes": 12,
+        "no": 6,
+        "unknown": 16,
+        "all_pct": 35.3,
+        "known_pct": 66.7,
+        "upper_pct": 82.4
+      },
+      "ever": {
+        "n": 34,
+        "yes": 15,
+        "no": 3,
+        "unknown": 16,
+        "all_pct": 44.1,
+        "known_pct": 83.3,
+        "upper_pct": 91.2
+      }
+    },
+    {
+      "label": "『倫理学年報』",
+      "n": 43,
+      "papers": 55,
+      "current": {
+        "n": 43,
+        "yes": 29,
+        "no": 2,
+        "unknown": 12,
+        "all_pct": 67.4,
+        "known_pct": 93.5,
+        "upper_pct": 95.3
+      },
+      "ever": {
+        "n": 43,
+        "yes": 29,
+        "no": 2,
+        "unknown": 12,
+        "all_pct": 67.4,
+        "known_pct": 93.5,
+        "upper_pct": 95.3
+      }
+    },
+    {
+      "label": "『科学哲学』",
+      "n": 15,
+      "papers": 20,
+      "current": {
+        "n": 15,
+        "yes": 8,
+        "no": 5,
+        "unknown": 2,
+        "all_pct": 53.3,
+        "known_pct": 61.5,
+        "upper_pct": 66.7
+      },
+      "ever": {
+        "n": 15,
+        "yes": 9,
+        "no": 4,
+        "unknown": 2,
+        "all_pct": 60.0,
+        "known_pct": 69.2,
+        "upper_pct": 73.3
+      }
+    },
+    {
+      "label": "『科学基礎論研究』",
+      "n": 15,
+      "papers": 22,
+      "current": {
+        "n": 15,
+        "yes": 6,
+        "no": 3,
+        "unknown": 6,
+        "all_pct": 40.0,
+        "known_pct": 66.7,
+        "upper_pct": 80.0
+      },
+      "ever": {
+        "n": 15,
+        "yes": 7,
+        "no": 2,
+        "unknown": 6,
+        "all_pct": 46.7,
+        "known_pct": 77.8,
+        "upper_pct": 86.7
+      }
+    },
+    {
+      "label": "『中世思想研究』",
+      "n": 23,
+      "papers": 31,
+      "current": {
+        "n": 23,
+        "yes": 10,
+        "no": 4,
+        "unknown": 9,
+        "all_pct": 43.5,
+        "known_pct": 71.4,
+        "upper_pct": 82.6
+      },
+      "ever": {
+        "n": 23,
+        "yes": 10,
+        "no": 5,
+        "unknown": 8,
+        "all_pct": 43.5,
+        "known_pct": 66.7,
+        "upper_pct": 78.3
+      }
+    },
+    {
+      "label": "『フランス哲学・思想研究』",
+      "n": 60,
+      "papers": 69,
+      "current": {
+        "n": 60,
+        "yes": 23,
+        "no": 22,
+        "unknown": 15,
+        "all_pct": 38.3,
+        "known_pct": 51.1,
+        "upper_pct": 63.3
+      },
+      "ever": {
+        "n": 60,
+        "yes": 24,
+        "no": 17,
+        "unknown": 19,
+        "all_pct": 40.0,
+        "known_pct": 58.5,
+        "upper_pct": 71.7
+      }
+    },
+    {
+      "label": "Contemporary and Applied Philosophy",
+      "n": 9,
+      "papers": 11,
+      "current": {
+        "n": 9,
+        "yes": 3,
+        "no": 2,
+        "unknown": 4,
+        "all_pct": 33.3,
+        "known_pct": 60.0,
+        "upper_pct": 77.8
+      },
+      "ever": {
+        "n": 9,
+        "yes": 4,
+        "no": 1,
+        "unknown": 4,
+        "all_pct": 44.4,
+        "known_pct": 80.0,
+        "upper_pct": 88.9
+      }
+    },
+    {
+      "label": "『美学』",
+      "n": 83,
+      "papers": 99,
+      "current": {
+        "n": 83,
+        "yes": 26,
+        "no": 17,
+        "unknown": 40,
+        "all_pct": 31.3,
+        "known_pct": 60.5,
+        "upper_pct": 79.5
+      },
+      "ever": {
+        "n": 83,
+        "yes": 32,
+        "no": 10,
+        "unknown": 41,
+        "all_pct": 38.6,
+        "known_pct": 76.2,
+        "upper_pct": 88.0
+      }
+    }
+  ],
+  "years": [
+    {
+      "label": "2016",
+      "n": 62,
+      "papers": 65,
+      "current": {
+        "n": 62,
+        "yes": 31,
+        "no": 10,
+        "unknown": 21,
+        "all_pct": 50.0,
+        "known_pct": 75.6,
+        "upper_pct": 83.9
+      },
+      "ever": {
+        "n": 62,
+        "yes": 34,
+        "no": 7,
+        "unknown": 21,
+        "all_pct": 54.8,
+        "known_pct": 82.9,
+        "upper_pct": 88.7
+      }
+    },
+    {
+      "label": "2017",
+      "n": 60,
+      "papers": 65,
+      "current": {
+        "n": 60,
+        "yes": 25,
+        "no": 15,
+        "unknown": 20,
+        "all_pct": 41.7,
+        "known_pct": 62.5,
+        "upper_pct": 75.0
+      },
+      "ever": {
+        "n": 60,
+        "yes": 30,
+        "no": 10,
+        "unknown": 20,
+        "all_pct": 50.0,
+        "known_pct": 75.0,
+        "upper_pct": 83.3
+      }
+    },
+    {
+      "label": "2018",
+      "n": 55,
+      "papers": 78,
+      "current": {
+        "n": 55,
+        "yes": 30,
+        "no": 10,
+        "unknown": 15,
+        "all_pct": 54.5,
+        "known_pct": 75.0,
+        "upper_pct": 81.8
+      },
+      "ever": {
+        "n": 55,
+        "yes": 33,
+        "no": 8,
+        "unknown": 14,
+        "all_pct": 60.0,
+        "known_pct": 80.5,
+        "upper_pct": 85.5
+      }
+    },
+    {
+      "label": "2019",
+      "n": 53,
+      "papers": 72,
+      "current": {
+        "n": 53,
+        "yes": 22,
+        "no": 14,
+        "unknown": 17,
+        "all_pct": 41.5,
+        "known_pct": 61.1,
+        "upper_pct": 73.6
+      },
+      "ever": {
+        "n": 53,
+        "yes": 23,
+        "no": 9,
+        "unknown": 21,
+        "all_pct": 43.4,
+        "known_pct": 71.9,
+        "upper_pct": 83.0
+      }
+    },
+    {
+      "label": "2020",
+      "n": 52,
+      "papers": 78,
+      "current": {
+        "n": 52,
+        "yes": 9,
+        "no": 12,
+        "unknown": 31,
+        "all_pct": 17.3,
+        "known_pct": 42.9,
+        "upper_pct": 76.9
+      },
+      "ever": {
+        "n": 52,
+        "yes": 10,
+        "no": 10,
+        "unknown": 32,
+        "all_pct": 19.2,
+        "known_pct": 50.0,
+        "upper_pct": 80.8
+      }
+    }
+  ],
+  "paper_counts": [
+    {
+      "label": "1本",
+      "n": 223,
+      "current": {
+        "n": 223,
+        "yes": 87,
+        "no": 49,
+        "unknown": 87,
+        "all_pct": 39.0,
+        "known_pct": 64.0,
+        "upper_pct": 78.0
+      },
+      "ever": {
+        "n": 223,
+        "yes": 99,
+        "no": 35,
+        "unknown": 89,
+        "all_pct": 44.4,
+        "known_pct": 73.9,
+        "upper_pct": 84.3
+      },
+      "transition": {
+        "n": 122,
+        "yes": 50,
+        "no": 38,
+        "unknown": 34,
+        "all_pct": 41.0,
+        "known_pct": 56.8,
+        "upper_pct": 68.9
+      }
+    },
+    {
+      "label": "2本以上",
+      "n": 59,
+      "current": {
+        "n": 59,
+        "yes": 30,
+        "no": 12,
+        "unknown": 17,
+        "all_pct": 50.8,
+        "known_pct": 71.4,
+        "upper_pct": 79.7
+      },
+      "ever": {
+        "n": 59,
+        "yes": 31,
+        "no": 9,
+        "unknown": 19,
+        "all_pct": 52.5,
+        "known_pct": 77.5,
+        "upper_pct": 84.7
+      },
+      "transition": {
+        "n": 37,
+        "yes": 21,
+        "no": 9,
+        "unknown": 7,
+        "all_pct": 56.8,
+        "known_pct": 70.0,
+        "upper_pct": 75.7
+      }
+    }
+  ],
+  "current_ranks": [
+    {
+      "label": "教授",
+      "n": 34
+    },
+    {
+      "label": "准教授",
+      "n": 65
+    },
+    {
+      "label": "専任講師等",
+      "n": 18
+    },
+    {
+      "label": "助教",
+      "n": 14
+    },
+    {
+      "label": "非常勤講師",
+      "n": 13
+    },
+    {
+      "label": "特別研究員PD",
+      "n": 4
+    },
+    {
+      "label": "その他",
+      "n": 30
+    },
+    {
+      "label": "不明",
+      "n": 104
+    }
+  ],
+  "papers_by_journal_year": [
+    {
+      "journal": "『哲學』",
+      "2016": 10,
+      "2017": 9,
+      "2018": 10,
+      "2019": 10,
+      "2020": 12,
+      "total": 51
+    },
+    {
+      "journal": "『倫理学年報』",
+      "2016": 10,
+      "2017": 8,
+      "2018": 14,
+      "2019": 11,
+      "2020": 12,
+      "total": 55
+    },
+    {
+      "journal": "『科学哲学』",
+      "2016": 5,
+      "2017": 1,
+      "2018": 5,
+      "2019": 5,
+      "2020": 4,
+      "total": 20
+    },
+    {
+      "journal": "『科学基礎論研究』",
+      "2016": 1,
+      "2017": 4,
+      "2018": 7,
+      "2019": 5,
+      "2020": 5,
+      "total": 22
+    },
+    {
+      "journal": "『中世思想研究』",
+      "2016": 7,
+      "2017": 8,
+      "2018": 5,
+      "2019": 6,
+      "2020": 5,
+      "total": 31
+    },
+    {
+      "journal": "『フランス哲学・思想研究』",
+      "2016": 13,
+      "2017": 13,
+      "2018": 18,
+      "2019": 13,
+      "2020": 12,
+      "total": 69
+    },
+    {
+      "journal": "Contemporary and Applied Philosophy",
+      "2016": 1,
+      "2017": 1,
+      "2018": 2,
+      "2019": 4,
+      "2020": 3,
+      "total": 11
+    },
+    {
+      "journal": "『美学』",
+      "2016": 18,
+      "2017": 21,
+      "2018": 17,
+      "2019": 18,
+      "2020": 25,
+      "total": 99
+    }
+  ],
+  "sensitivity": [
+    {
+      "label": "主定義（国内・専任講師以上）",
+      "yes": 117,
+      "n": 282,
+      "pct": 41.5
+    },
+    {
+      "label": "特任教授等も含める",
+      "yes": 119,
+      "n": 282,
+      "pct": 42.2
+    },
+    {
+      "label": "海外大学教員・研究所研究員も含める",
+      "yes": 126,
+      "n": 282,
+      "pct": 44.7
+    },
+    {
+      "label": "特任と海外・研究所の両方を含める",
+      "yes": 128,
+      "n": 282,
+      "pct": 45.4
+    }
+  ]
+}
