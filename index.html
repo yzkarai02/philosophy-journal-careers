@@ -36,6 +36,7 @@
   <nav class="toc" aria-label="目次">
     <div class="wrap toc-inner">
       <a href="#headline">全体</a>
+      <a href="#explorer">触って比べる</a>
       <a href="#baseline">掲載時点別</a>
       <a href="#journals">誌別</a>
       <a href="#years">年別</a>
@@ -79,6 +80,92 @@
       </div>
     </section>
 
+    <section id="explorer" class="section explorer">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">インタラクティブ探索</p>
+          <h2>切り口を変えて比べる</h2>
+        </div>
+        <p>誌・年・掲載時点・掲載本数を切り替え、分母と並び順を変えられます。行を押すと詳細が固定表示され、選択状態はURLにも残ります。</p>
+      </div>
+
+      <div class="explorer-panel chart-card">
+        <div class="explorer-controls">
+          <label>
+            <span>切り口</span>
+            <select id="explorer-dimension">
+              <option value="journals">誌別</option>
+              <option value="years">基準論文の年別</option>
+              <option value="baseline">掲載時点別（その後到達）</option>
+              <option value="paper_counts">掲載本数別</option>
+              <option value="journal_year">誌 × 年</option>
+            </select>
+          </label>
+          <label>
+            <span>指標</span>
+            <select id="explorer-outcome">
+              <option value="current">現在、専任講師以上</option>
+              <option value="ever">一度でも到達</option>
+              <option value="transition">掲載時点で未満 → その後到達</option>
+            </select>
+          </label>
+          <label>
+            <span>分母</span>
+            <select id="explorer-denominator">
+              <option value="all">全員分母（下限）</option>
+              <option value="known">判明者分母</option>
+            </select>
+          </label>
+          <label>
+            <span>並び順</span>
+            <select id="explorer-sort">
+              <option value="rate">割合が高い順</option>
+              <option value="unknown">不明率が低い順</option>
+              <option value="n">人数が多い順</option>
+              <option value="label">名前・年順</option>
+            </select>
+          </label>
+          <label class="explorer-search">
+            <span>絞り込み</span>
+            <input id="explorer-search" type="search" placeholder="誌名・年・立場で検索">
+          </label>
+        </div>
+
+        <div class="explorer-summary" id="explorer-summary" aria-live="polite"></div>
+        <div id="explorer-chart"></div>
+        <aside id="explorer-detail" class="explorer-detail" aria-live="polite"></aside>
+      </div>
+
+      <div class="interactive-grid">
+        <article class="chart-card">
+          <div class="mini-head">
+            <div>
+              <p class="section-kicker">282名を点で見る</p>
+              <h3>ワッフルチャート</h3>
+            </div>
+            <div class="controls compact-controls" role="group" aria-label="ワッフルチャートの指標">
+              <button type="button" class="segmented is-active" data-waffle="current">現在</button>
+              <button type="button" class="segmented" data-waffle="ever">一度でも</button>
+              <button type="button" class="segmented" data-waffle="baseline">掲載時点</button>
+            </div>
+          </div>
+          <div id="waffle-chart"></div>
+          <p class="caption" id="waffle-caption"></p>
+        </article>
+
+        <article class="chart-card">
+          <div class="mini-head">
+            <div>
+              <p class="section-kicker">掲載時点 → 現在</p>
+              <h3>フローチャート</h3>
+            </div>
+          </div>
+          <div id="flow-chart"></div>
+          <p class="caption">左の掲載時点の立場から、現在の専任講師以上・未満・不明への流れです。帯に触れると人数が表示されます。</p>
+        </article>
+      </div>
+    </section>
+
     <section id="baseline" class="section">
       <div class="section-head">
         <div>
@@ -103,8 +190,15 @@
         </div>
         <p>各著者の最初の対象論文の誌で分類しています。誌ごとの不明率が違うため、単純な順位表としては読めません。</p>
       </div>
+      <div class="controls journal-controls" role="group" aria-label="誌別グラフの切り替え">
+        <button type="button" class="segmented is-active" data-journal-outcome="current">現在</button>
+        <button type="button" class="segmented" data-journal-outcome="ever">一度でも到達</button>
+        <button type="button" class="segmented" data-journal-sort="all">全員分母順</button>
+        <button type="button" class="segmented" data-journal-sort="known">判明者分母順</button>
+        <button type="button" class="segmented" data-journal-sort="unknown">不明率順</button>
+      </div>
       <div id="journal-chart" class="chart-card"></div>
-      <p class="caption">『倫理学年報』は現在yesが29/43名と突出しています。ただし2016年分に推定4本程度の未特定論文があり、分母は下限です。</p>
+      <p class="caption">『倫理学年報』は現在yesが29/43名と突出しています。ただし2016年分に推定4本程度の未特定論文があり、分母は下限です。誌名の行を押すと、上の探索パネルにも詳細が表示されます。</p>
     </section>
 
     <section id="years" class="section">
@@ -114,6 +208,11 @@
           <h2>時間が経つほど、姿が見えてくる</h2>
         </div>
         <p>2020年掲載者は約6年後、2016年掲載者は約10年後の姿です。経過年数と不明率の両方が効いています。</p>
+      </div>
+      <div class="controls" role="group" aria-label="年別グラフの切り替え">
+        <button type="button" class="segmented is-active" data-year-outcome="current">現在</button>
+        <button type="button" class="segmented" data-year-outcome="ever">一度でも到達</button>
+        <button type="button" class="segmented" id="year-play">年を順に強調</button>
       </div>
       <div id="year-chart" class="chart-card"></div>
     </section>
