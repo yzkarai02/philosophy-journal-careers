@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主要哲学系学会誌に載せた人は、その後どうなったか</title>
+  <meta name="description" content="2016–2020年に国内哲学系主要学会誌8誌へ公募・査読論文を掲載した著者282名について、2026年12月30日時点の専任講師以上の割合を追跡した可視化。">
+  <meta property="og:title" content="主要哲学系学会誌に載せた人は、その後どうなったか">
+  <meta property="og:description" content="2016–2020年の8誌・358本・著者282名を追跡。現在専任講師以上と確認できたのは117名（41.5％、下限）。">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">2016–2020 · 国内哲学系主要学会誌8誌</p>
+        <h1>主要哲学系学会誌に載せた人は、<span>その後どうなったか</span></h1>
+        <p class="lede">公募・査読論文358本の著者282名を、2026年12月30日時点まで追跡しました。掲載時点では専任講師以上でなかった人が、その後どれくらい到達したかを見ます。</p>
+        <div class="hero-meta" aria-label="調査概要">
+          <span>対象論文 <strong>358本</strong></span>
+          <span>著者 <strong>282名</strong></span>
+          <span>基準日 <strong>2026-12-30</strong></span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="主要結果">
+        <p class="hero-card-label">現在、専任講師以上と確認できた割合</p>
+        <p class="hero-number">41.5<span>%</span></p>
+        <p class="hero-fraction">117 / 282名（下限）</p>
+        <div class="hero-divider"></div>
+        <p>現在の職階が判明した178名だけでは <strong>65.7％</strong>。ただし専任教員は見つけやすいため、この値は実態より高めに出ます。</p>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <div class="wrap toc-inner">
+      <a href="#headline">全体</a>
+      <a href="#baseline">掲載時点別</a>
+      <a href="#journals">誌別</a>
+      <a href="#years">年別</a>
+      <a href="#method">方法と限界</a>
+      <a href="#data">データ</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="takeaways" aria-label="要点">
+      <article>
+        <p class="takeaway-kicker">入口は若手中心</p>
+        <h2>掲載時点で専任講師以上だったのは42名</h2>
+        <p>未満だった159名の方が多く、これらの雑誌は既に職を得た人だけの場ではありませんでした。</p>
+      </article>
+      <article>
+        <p class="takeaway-kicker">その後の到達</p>
+        <h2>掲載時点で未満だった層の60.2％が到達</h2>
+        <p>到達したかどうか判明した118名中71名。不明者を全員未到達とみなす下限でも44.7％です。</p>
+      </article>
+      <article>
+        <p class="takeaway-kicker">大学院生から</p>
+        <h2>大学院生・DC層でも47.5％</h2>
+        <p>判明した59名中28名が、その後専任講師以上に到達しました。掲載から6～10年後の姿です。</p>
+      </article>
+    </section>
+
+    <section id="headline" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">全体像</p>
+          <h2>「不明」を隠さずに見る</h2>
+        </div>
+        <p>緑が専任講師以上、薄赤が未満・未到達、灰色が不明です。割合は分子・分母と一緒に示します。</p>
+      </div>
+      <div id="headline-chart" class="chart-card" aria-live="polite"></div>
+      <div class="note-grid">
+        <p><strong>全員分母</strong>は、不明者を分母に入れた確認済みの下限です。</p>
+        <p><strong>判明者分母</strong>は、不明者を除いた値です。専任教員の可視性が高いため、上方に偏ります。</p>
+        <p><strong>上下限</strong>は、不明者が全員未到達／全員到達した場合の範囲です。</p>
+      </div>
+    </section>
+
+    <section id="baseline" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">掲載時点の立場別</p>
+          <h2>どこから専任講師以上へ移ったか</h2>
+        </div>
+        <p>掲載時点で専任講師未満だった層について、その後到達した割合を示します。PD・助教・非常勤講師の段階まで進んだ層で高くなります。</p>
+      </div>
+      <div class="controls" role="group" aria-label="分母の切り替え">
+        <button type="button" class="segmented is-active" data-mode="known">判明者分母</button>
+        <button type="button" class="segmented" data-mode="all">全員分母（下限）</button>
+      </div>
+      <div id="baseline-chart" class="chart-card"></div>
+      <p class="caption">大学院生・DC層は、不明34名を含むため幅が大きくなります。掲載時点不明81名は、現在も63名が不明でした。</p>
+    </section>
+
+    <section id="journals" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">基準論文の誌別</p>
+          <h2>誌ごとの現在職階</h2>
+        </div>
+        <p>各著者の最初の対象論文の誌で分類しています。誌ごとの不明率が違うため、単純な順位表としては読めません。</p>
+      </div>
+      <div id="journal-chart" class="chart-card"></div>
+      <p class="caption">『倫理学年報』は現在yesが29/43名と突出しています。ただし2016年分に推定4本程度の未特定論文があり、分母は下限です。</p>
+    </section>
+
+    <section id="years" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">基準論文の年別</p>
+          <h2>時間が経つほど、姿が見えてくる</h2>
+        </div>
+        <p>2020年掲載者は約6年後、2016年掲載者は約10年後の姿です。経過年数と不明率の両方が効いています。</p>
+      </div>
+      <div id="year-chart" class="chart-card"></div>
+    </section>
+
+    <section class="section two-col">
+      <div>
+        <div class="section-head compact">
+          <div>
+            <p class="section-kicker">現在の職階</p>
+            <h2>確認できた内訳</h2>
+          </div>
+        </div>
+        <div id="rank-chart" class="chart-card"></div>
+      </div>
+      <div>
+        <div class="section-head compact">
+          <div>
+            <p class="section-kicker">対象誌への掲載本数</p>
+            <h2>1本だけでも到達例は多い</h2>
+          </div>
+        </div>
+        <div id="paper-count-chart" class="chart-card"></div>
+        <p class="caption">2本以上の方が高いものの、継続して掲載できること自体が研究継続や可視性と結びついているため、因果効果とは読めません。</p>
+      </div>
+    </section>
+
+    <section class="section sensitivity">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">定義を広げると</p>
+          <h2>特任・海外・研究所職を含めた場合</h2>
+        </div>
+        <p>主定義は国内の常勤の教授・准教授・専任講師です。特任教授等や海外・研究所職は分けて数えました。</p>
+      </div>
+      <div id="sensitivity-chart" class="chart-card"></div>
+    </section>
+
+    <section id="method" class="section method">
+      <p class="section-kicker">方法と限界</p>
+      <h2>この数字の読み方</h2>
+      <div class="method-grid">
+        <article>
+          <h3>対象</h3>
+          <p>『哲學』『倫理学年報』『科学哲学』『科学基礎論研究』『中世思想研究』『フランス哲学・思想研究』<em>Contemporary and Applied Philosophy</em>『美学』の2016–2020年刊行分から、公募・査読研究論文358本を抽出しました。シンポジウム、招待原稿、書評、大会報告、翻訳などは除いています。</p>
+        </article>
+        <article>
+          <h3>追跡</h3>
+          <p>著者延べ359名分を282名に重複除去し、各人の最初の対象論文を基準に、掲載時点、2026年12月30日時点、一度でも到達したかを判定しました。根拠は大学・機関公式ページ、researchmap、KAKEN、本人の公式CVなどを優先しました。</p>
+        </article>
+        <article>
+          <h3>専任講師以上の定義</h3>
+          <p>国内の大学・短期大学・高等専門学校等の常勤の教授、准教授、専任講師です。助教、特任教授等、客員、非常勤講師、PD、名誉教授のみの肩書は含めません。海外のAssistant Professor等は機械的に換算せず、別枠で扱いました。</p>
+        </article>
+        <article>
+          <h3>最大の限界は「不明」</h3>
+          <p>現在の職階が不明な人は104名（36.9％）います。非常勤のみ、離職、民間就職、改姓などが含まれるとみられます。不明者は専任教員より見つけにくいため、判明者分母の65.7％をそのまま実態と読むのは危険です。</p>
+        </article>
+        <article>
+          <h3>未特定論文</h3>
+          <p>『倫理学年報』2016年（65号）は公募論文10本を特定しましたが、推定4本程度が未特定です。したがって358本・282名はいずれも下限です。全体の割合への影響は最大でも1ポイント程度とみられます。</p>
+        </article>
+        <article>
+          <h3>因果ではない</h3>
+          <p>これは掲載者のその後を追った記述統計です。掲載そのものが就職を引き起こした割合ではありません。博士号、他の論文、年齢、分野、指導環境、公募市場などの影響は切り分けていません。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="data" class="section data-section">
+      <div>
+        <p class="section-kicker">データ</p>
+        <h2>集計データを公開しています</h2>
+        <p>個人名を含む著者別データは公開せず、集計値だけを置いています。図の数値はこの集計データから描画しています。</p>
+      </div>
+      <div class="download-links">
+        <a href="data/aggregate.json">aggregate.json</a>
+        <a href="data/aggregate.csv">aggregate.csv</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>調査基準日：2026年12月30日</p>
+      <p>対象：2016–2020年、国内哲学系主要学会誌8誌の公募・査読論文</p>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="status" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
